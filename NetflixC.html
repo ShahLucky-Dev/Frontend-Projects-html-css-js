@@ -1,57 +1,219 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Netflix</title>
-    <link rel="stylesheet" href="Netflix-style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix India – Watch TV Shows Online, Watch Movies Online</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="Netflix-style.css" />
+  </head>
+  <body>
+    <!-- Hero Section with Dark Vignette Overlay -->
     <div class="bg">
-            
-        <div class="navbar" >
-            <img class="logo" src="netflix-logo.jpg"></img>
-            <button>English</button>
-            <button class="sign-in">Sign In</button>
+      <div class="overlay"></div>
+
+      <nav class="navbar">
+        <img
+          class="logo"
+          src="netflix-logo.jpg"
+          alt="Netflix"
+          onerror="
+            this.style.display = 'none';
+            document.querySelector('.logo-text').style.display = 'block';
+          "
+        />
+        <span class="logo-text">NETFLIX</span>
+
+        <div class="nav-actions">
+          <div class="lang-select">
+            <i class="fa-solid fa-language"></i>
+            <select aria-label="Language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+          </div>
+          <button class="sign-in" id="signInBtn">Sign In</button>
         </div>
+      </nav>
 
-        <div class="c-text">
-            <p class="f-text" >Unlimited movies, TV<br> shows and more</p><br>
+      <div class="c-text">
+        <h1 class="f-text">Unlimited movies, TV<br />shows and more</h1>
+        <p class="s-text">Starts at ₹149. Cancel at any time.</p>
+        <p class="t-text">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
 
-            <p class="s-text" ><b>Start at $2. Cancel at any time.</b></p><br>
-
-            <p class="t-text" >Ready to watch? Enter your email to create or restart your membership.</p>
-
-            <div class="email-box">
-               <input class="email" type="email" placeholder="Email">
-                <button class="start">Get Started ></button>
-            </div>
-         </div>
-        
-        <div class="movie">
-            <div class="b1 anime"></div>
-            <div class="b2 anime"></div>
-            <div class="b3 anime"></div>
-            <div class="b4 anime"></div>
+        <div class="email-box">
+          <input
+            class="email"
+            id="emailInput"
+            type="email"
+            placeholder="Email address"
+          />
+          <button class="start" id="getStartedBtn">
+            Get Started <i class="fa-solid fa-chevron-right"></i>
+          </button>
         </div>
-
-         <div class="movie-2">
-            <div class="b5 anime"></div>
-            <div class="b6 anime"></div>
-            <div class="b7 anime"></div>
-            <div class="b8 anime"></div>
-        </div>
-
-        <div class="info">
-            <div class="line1 anime">The first movie is all about horror and thriller type.</div>
-            <div class="line2 anime">The second movie is all about love story movie. </div>
-            <div class="line3 anime">The third movie is all about sports boy journey story.</div>
-            <div class="line4 anime">The fourth movie is all about the criminal cases and investogation.</div>
-            <div class="line5 anime">The fifth movie is pychological movie and space theory story.</div>
-        </div>
-
-        
-
+      </div>
     </div>
-</body>
+
+    <div class="section-divider"></div>
+
+    <!-- Live API Search Section -->
+    <section class="content-section">
+      <div class="search-header">
+        <h2>Explore Movies & Shows</h2>
+        <div class="movie-search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="movieSearchInput"
+            placeholder="Search movies or series (e.g., Death Note, Avengers, Money Heist)..."
+          />
+          <button id="movieSearchBtn">Search</button>
+        </div>
+      </div>
+
+      <!-- Live API Results Appear Here -->
+      <div id="searchStatus" class="search-status"></div>
+      <div id="apiResults" class="api-grid"></div>
+    </section>
+
+    <!-- Trending Now (Your Local Posters Preserved) -->
+    <section class="content-section">
+      <h2>Trending Now</h2>
+      <div class="movie-row">
+        <div
+          class="movie-card b1"
+          data-title="The Haunting Hour"
+          data-genre="Horror • Thriller"
+          data-desc="The first movie is all about horror and thriller type."
+        >
+          <span class="rank">1</span>
+        </div>
+        <div
+          class="movie-card b2"
+          data-title="Eternal Hearts"
+          data-genre="Romance • Drama"
+          data-desc="The second movie is all about love story movie."
+        >
+          <span class="rank">2</span>
+        </div>
+        <div
+          class="movie-card b3"
+          data-title="Chasing Glory"
+          data-genre="Sports • Biography"
+          data-desc="The third movie is all about sports boy journey story."
+        >
+          <span class="rank">3</span>
+        </div>
+        <div
+          class="movie-card b4"
+          data-title="Case File 404"
+          data-genre="Crime • Mystery"
+          data-desc="The fourth movie is all about the criminal cases and investigation."
+        >
+          <span class="rank">4</span>
+        </div>
+        <div
+          class="movie-card b5"
+          data-title="Event Horizon Mind"
+          data-genre="Sci-Fi • Psychological"
+          data-desc="The fifth movie is psychological movie and space theory story."
+        >
+          <span class="rank">5</span>
+        </div>
+        <div
+          class="movie-card b6"
+          data-title="Shadow Protocol"
+          data-genre="Action • Espionage"
+          data-desc="High-stakes covert action thriller across global cities."
+        >
+          <span class="rank">6</span>
+        </div>
+        <div
+          class="movie-card b7"
+          data-title="Neon Drift"
+          data-genre="Action • Racing"
+          data-desc="Underground midnight street racing and redemption."
+        >
+          <span class="rank">7</span>
+        </div>
+        <div
+          class="movie-card b8"
+          data-title="Last Horizon"
+          data-genre="Adventure • Sci-Fi"
+          data-desc="A survival expedition beyond the edge of the known world."
+        >
+          <span class="rank">8</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Netflix Style FAQ Accordion -->
+    <section class="content-section faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What is Netflix?</span>
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            Netflix is a streaming service that offers a wide variety of
+            award-winning TV shows, movies, anime, documentaries and more on
+            thousands of internet-connected devices.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How much does Netflix cost?</span>
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            Watch Netflix on your smartphone, tablet, Smart TV, laptop, or
+            streaming device, all for one fixed monthly fee. Plans range from
+            ₹149 to ₹649 a month.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Where can I watch?</span>
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            Watch anywhere, anytime. Sign in with your Netflix account to watch
+            instantly on the web or on any internet-connected device.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movie Details Modal -->
+    <div class="modal-backdrop" id="movieModal">
+      <div class="modal-box">
+        <button class="modal-close" id="closeModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img id="modalPoster" src="" alt="Poster" />
+        <div class="modal-info">
+          <h3 id="modalTitle">Movie Title</h3>
+          <p class="modal-meta" id="modalMeta">Genre • Rating</p>
+          <p class="modal-desc" id="modalDesc">Description goes here.</p>
+          <button class="play-btn">
+            <i class="fa-solid fa-play"></i> Play Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="Netflix.js"></script>
+  </body>
 </html>
