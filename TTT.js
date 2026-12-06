@@ -5,7 +5,6 @@ let pop = new Audio("pop.mp3");
 let go = new Audio("happy-happy-happy-song.mp3");
 
 let turn = "X";
-
 let gameover = false;
 
 // Turn change function
@@ -15,16 +14,18 @@ const ChangeTurn = () => {
 
 const checkwin = () => {
   let boxtext = document.getElementsByClassName("boxtext");
+  // [box1, box2, box3, translateX(px), translateY(px), rotate(deg)]
   let win = [
-    [0, 1, 2],
-    [3, 4, 5],
-    [6, 7, 8],
-    [0, 3, 6],
-    [1, 4, 7],
-    [2, 5, 8],
-    [0, 4, 8],
-    [2, 4, 6],
+    [0, 1, 2, 20, 68, 0],
+    [3, 4, 5, 20, 178, 0],
+    [6, 7, 8, 20, 288, 0],
+    [0, 3, 6, -90, 178, 90],
+    [1, 4, 7, 20, 178, 90],
+    [2, 5, 8, 130, 178, 90],
+    [0, 4, 8, 20, 178, 45],
+    [2, 4, 6, 20, 178, 135],
   ];
+
   win.forEach((e) => {
     if (
       boxtext[e[0]].innerText === boxtext[e[1]].innerText &&
@@ -36,9 +37,15 @@ const checkwin = () => {
       gameover = true;
       go.play();
       document.getElementById("img").style.width = "180px";
+
+      // Show and rotate the winning line
+      let line = document.querySelector(".line");
+      line.style.transform = `translate(${e[3]}px, ${e[4]}px) rotate(${e[5]}deg)`;
+      line.style.width = "320px";
     }
   });
 };
+
 // Game Logic
 music.play();
 let boxes = document.getElementsByClassName("box");
@@ -73,9 +80,10 @@ reset.addEventListener("click", () => {
   let boxtexts = document.querySelectorAll(".boxtext");
   Array.from(boxtexts).forEach((element) => {
     element.innerText = "";
-    turn = "X";
-    gameover = false;
-    document.getElementsByClassName("info")[0].innerText = "Turn for " + turn;
-    document.getElementById("img").style.width = "0px";
   });
+  turn = "X";
+  gameover = false;
+  document.getElementsByClassName("info")[0].innerText = "Turn for " + turn;
+  document.getElementById("img").style.width = "0px";
+  document.querySelector(".line").style.width = "0px";
 });
