@@ -1,39 +1,143 @@
-button {
-  cursor: pointer;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.container button {
-  background-color: rgb(241, 200, 139);
-  border-radius: 15%;
-}
-
-ul {
-  background-color: orange;
-  padding: 5px;
-}
-
-.container {
-  background-color: bisque;
-}
-
-.msg {
-  margin-top: 10px;
-}
-
-ul button {
-  margin-left: 5px;
-  background-color: rgb(241, 200, 139);
-  border-radius: 15%;
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 60px;
 }
 
 h2 {
-  color: rgb(158, 102, 0);
-  background-color: rgb(229, 244, 242);
-  border: 1px solid white;
-  border: transparent;
-  text-align: center;
+  color: #ffffff;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
+.container {
+  background-color: #ffffff;
+  width: 420px;
+  max-width: 92%;
+  padding: 20px;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  gap: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+#inp {
+  flex: 1;
+  padding: 12px 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#inp:focus {
+  border-color: #667eea;
+}
+
+#btn {
+  background-color: #667eea;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.15s;
+}
+
+#btn:hover {
+  background-color: #5a67d8;
+  transform: scale(1.03);
+}
+
+/* Remove extra gap from <br> so card looks connected */
+br {
+  display: none;
+}
+
+.msg {
+  background-color: #f8fafc;
+  width: 420px;
+  max-width: 92%;
+  padding: 15px 20px 25px;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+}
+
+#list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#list li {
+  background-color: #ffffff;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #1e293b;
+  transition: all 0.2s ease;
+}
+
+/* Push Done and Delete buttons to the right side */
+.done {
+  margin-left: auto;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.done:hover {
+  background-color: #059669;
+}
+
+.delete {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.delete:hover {
+  background-color: #dc2626;
+}
+
+/* Completed Task State */
 .completed {
   text-decoration: line-through;
+  opacity: 0.6;
+  border-left-color: #10b981 !important;
+  background-color: #f1f5f9 !important;
 }
