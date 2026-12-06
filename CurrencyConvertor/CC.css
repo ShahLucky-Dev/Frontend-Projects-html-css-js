@@ -1,80 +1,172 @@
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: bisque;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
   min-height: 100vh;
+  padding: 20px;
 }
 
 .container {
-  border-radius: 5%;
-  margin: 20px;
-  padding: 3rem;
-  background-color: #fff;
+  width: 410px;
+  max-width: 100%;
+  border-radius: 20px;
+  padding: 2.2rem 2rem;
+  background-color: #ffffff;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.container h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-top: 4px;
+  margin-bottom: 1.6rem;
+}
+
+.amount label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
 }
 
 form input {
   width: 100%;
-  border: none;
   outline: none;
-  border-radius: 0.7rem;
-  border: 1.5px solid lightgray;
-  height: 2rem;
-  font-size: 1rem;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  height: 46px;
+  padding: 0 14px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0f172a;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
-form select {
-  border: none;
-}
-
-.msg {
-  font-size: 1.1rem;
-  margin: 2rem 0 2rem 0;
-  font-weight: bold;
-}
-
-button {
-  width: 100%;
-  cursor: pointer;
-  height: 3rem;
-  font-size: 1rem;
-  background-color: burlywood;
-  color: #fff;
-  border-radius: 0.7rem;
-  border: 1.5px solid lightgray;
+form input:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
 }
 
 .dropdown {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin: 2rem;
+  align-items: flex-end;
+  margin: 1.6rem 0;
+  gap: 10px;
 }
 
-.dropdown i {
-  margin-right: 1rem;
-}
-.from {
-  margin-right: 1rem;
-}
-.to {
-  margin-left: 1rem;
-}
-
-.select-container img {
-  display: flex;
-  margin-right: 10px;
-  font-size: 1rem;
+.from p,
+.to p {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
 }
 
 .select-container {
   display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  transition: border-color 0.2s;
+}
+
+.select-container:hover {
+  border-color: #0d9488;
+}
+
+.select-container img {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+}
+
+form select {
+  border: none;
+  background: transparent;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #0f172a;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Interactive Swap Icon */
+.dropdown i {
+  font-size: 1.1rem;
+  color: #0d9488;
+  background-color: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 10%;
+  cursor: pointer;
+  margin-bottom: 3px;
+  transition:
+    transform 0.25s ease,
+    background-color 0.2s;
+}
+
+.dropdown i:hover {
+  background-color: #ccfbf1;
+  transform: rotate(180deg);
+}
+
+/* Exchange Rate Result Box */
+.msg {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  background-color: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  margin: 1.4rem 0;
+}
+
+button {
+  width: 100%;
+  cursor: pointer;
+  height: 48px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  color: #ffffff;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.3);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.4);
 }

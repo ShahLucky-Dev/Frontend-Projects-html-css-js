@@ -5,55 +5,82 @@ const btn = document.getElementById("btn");
 const fromCurr = document.querySelector(".from select");
 const toCurr = document.querySelector(".to select");
 const msg = document.querySelector(".msg");
+const swapBtn = document.getElementById("swapBtn");
 
-// dropdown me sare country lane ke liye
+// Populate dropdowns and set default USD -> INR
 for (let select of dropdowns) {
   for (let currCode in countryList) {
     let newOp = document.createElement("option");
-
     newOp.innerText = currCode;
     newOp.value = currCode;
 
+    if (select.name === "from" && currCode === "USD") {
+      newOp.selected = true;
+    } else if (select.name === "to" && currCode === "INR") {
+      newOp.selected = true;
+    }
+
     select.append(newOp);
-
-    // flag change
-
-    select.addEventListener("change", (evt) => {
-      Flag(evt.target);
-    });
   }
+
+  select.addEventListener("change", (evt) => {
+    updateFlag(evt.target);
+  });
 }
 
-// flag changing logic
-const Flag = (element) => {
+// Flag changing logic
+const updateFlag = (element) => {
   let currCode = element.value;
   let countryCode = countryList[currCode];
-
   let newsrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
-
   let img = element.parentElement.querySelector("img");
-
   img.src = newsrc;
 };
 
-// button click events
-
-btn.addEventListener("click", async (evt) => {
-  evt.preventDefault();
+// Fetch and display exchange rate
+const updateExchangeRate = async () => {
   let amount = document.querySelector("form input");
-  amtval = amount.value;
-  if (amount === "" || amount.value < 1) {
-    amtval = 1;
+  let amtVal = amount.value;
+
+  if (amtVal === "" || amtVal < 1) {
+    amtVal = 1;
     amount.value = "1";
   }
-  // console.log(fromCurr.value, toCurr.value);
-  const newurl = `${url}/${fromCurr.value}`;
 
-  let response = await fetch(newurl);
-  let data = await response.json();
+  msg.innerText = "Fetching rate...";
 
-  let rate = data.rates[toCurr.value];
+  try {
+    const newurl = `${url}/${fromCurr.value}`;
+    let response = await fetch(newurl);
+    let data = await response.json();
 
-  let finalamount = amtval * rate;
-  msg.innerText = `${amtval} ${fromCurr.value} = ${finalamount} ${toCurr.value}`;
+    let rate = data.rates[toCurr.value];
+    let finalAmount = (amtVal * rate).toFixed(2);
+
+    msg.innerText = `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`;
+  } catch (error) {
+    msg.innerText = "Error fetching exchange rate. Try again.";
+  }
+};
+
+// Button click event
+btn.addEventListener("click", (evt) => {
+  evt.preventDefault();
+  updateExchangeRate();
+});
+
+// Swap currencies when clicking middle icon
+swapBtn.addEventListener("click", () => {
+  let temp = fromCurr.value;
+  fromCurr.value = toCurr.value;
+  toCurr.value = temp;
+
+  updateFlag(fromCurr);
+  updateFlag(toCurr);
+  updateExchangeRate();
+});
+
+// Load initial rate on page open
+window.addEventListener("load", () => {
+  updateExchangeRate();
 });
